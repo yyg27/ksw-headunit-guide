@@ -24,13 +24,13 @@ this unit.
 |---|---|
 | [Car data without OBD](docs/car-data.md) | Speed, rpm, fuel litres, doors, belt, handbrake, headlights, A/C: KSW already logs them as JSON |
 | [Dash cam shows "No signal"](docs/dash-cam.md) | Find out what kind of camera you have and which app it needs |
-| Access: adb, root, writing `/system` | coming |
-| Bluetooth: one chip, two stacks | coming (KSW turns its own Bluetooth off on purpose when the phone setting is "OEM") |
-| Wireless CarPlay with ZLink | coming |
-| Fixing the translations with an overlay | coming |
-| Home screen cards: colours and pictures | coming |
-| Boot animation | coming |
-| Dark mode that follows the headlights | coming |
+| [Access: adb, root, writing `/system`](docs/access.md) | What your firmware allows, adb over Wi-Fi, backups, boot scripts, privileged apps |
+| [Bluetooth: one chip, two stacks](docs/bluetooth.md) | KSW's Bluetooth vs Android's, why KSW's name may be gone on purpose |
+| [Wireless CarPlay with ZLink](docs/carplay.md) | Not working on the test unit yet: how it fits together, what blocks it, how to test |
+| [Fixing the translations](docs/translations.md) | Replace the launcher's strings with an overlay |
+| [Home screen cards](docs/home-cards.md) | Card colours and your own car picture, switched with one command |
+| [Boot animation](docs/boot-animation.md) | Where KSW keeps it and how to replace it safely |
+| [Dark mode that follows the headlights](docs/dark-mode.md) | A small boot script reading the headlight line |
 
 ## Before you change anything
 
