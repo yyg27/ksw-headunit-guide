@@ -1,0 +1,9 @@
+# Made on your machine: pulled from your unit, built, or personal
+backups/
+cache/
+overlay/out/
+overlay/*/out/
+overlay/card-*/
+theme-app/out/
+debloat_log.txt
+__pycache__/

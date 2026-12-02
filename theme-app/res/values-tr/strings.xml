@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ana Ekran Teması</string>
+    <string name="title">Ana ekran teması</string>
+    <string name="subtitle">Ana ekrandaki kartların seçili başlık rengi</string>
+    <string name="original">Kırmızı (orijinal)</string>
+    <string name="car_photo">Araba kartında benim arabam</string>
+</resources>

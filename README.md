@@ -32,6 +32,26 @@ this unit.
 | [Boot animation](docs/boot-animation.md) | Where KSW keeps it and how to replace it safely |
 | [Dark mode that follows the headlights](docs/dark-mode.md) | A small boot script reading the headlight line |
 
+## Tools
+
+Scripts that do what the pages describe, run from this folder on a Linux laptop with `adb` (the unit on the same
+Wi-Fi, `adb root` available). Each takes the unit's IP; the connect helper finds the unit again if its address changes.
+
+| Tool | What it does |
+|---|---|
+| `tools/backup.sh <ip>` | Read-only backup: settings, packages, KSW config, apps' prefs, partition images (each checked) |
+| `tools/debloat.sh <ip>` | Disables unused apps reversibly and logs them; `--undo` turns them back on |
+| `tools/capture-keys.sh <ip>` | Records what the steering wheel buttons and the knob send |
+| `tools/guide-check.sh <ip>` | Runs every page's read-only check command and saves the output |
+| `overlay/build.sh`, `overlay/install.sh <ip>` | Builds and installs the translation overlays ([translations](docs/translations.md)) |
+| `overlay/cards/make.sh` | Card colour overlays and your own car photo ([home cards](docs/home-cards.md)) |
+| `theme-app/build.sh`, `theme-app/install.sh <ip>` | "Home Theme": picks the card colour with the knob or touch |
+| `bootanim/install.sh <ip> <zip>` | Replaces the boot animation, keeps the original ([boot animation](docs/boot-animation.md)) |
+| `dark-mode/install.sh <ip>` | Dark mode that follows the headlights ([dark mode](docs/dark-mode.md)) |
+
+Build tools: `aapt2`, `zipalign`, `apksigner` (Android build-tools), a JDK, ImageMagick for the card colours.
+The tools are kept in step with the test unit's own scripts; a fix lands there first.
+
 ## Before you change anything
 
 - **Back up first**: settings, package lists, the KSW config in `/mnt/vendor/persist/OEM/`, and partition images.

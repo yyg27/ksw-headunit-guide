@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resource overlay for the KSW A/C screen (com.wits.ksw.airc): fixed Turkish strings. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.yyg.ksw.overlay.airc" android:versionCode="1" android:versionName="1.0">
+    <overlay android:targetPackage="com.wits.ksw.airc" android:priority="10" />
+    <application android:hasCode="false" android:label="KSW A/C Turkish overlay" />
+</manifest>

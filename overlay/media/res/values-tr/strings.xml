@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish strings for the KSW media player, replacing its machine translation. Keep %s as it is. -->
+<resources>
+    <string name="cancel">İptal</string>
+    <string name="ok">Tamam</string>
+    <string name="ksw_idf7_cannot_play_the_file">Dosya çalınamıyor, sonrakine geçiliyor.</string>
+    <string name="list_file_dont_exist">Dosya bulunamadı, lütfen yeniden tarayın.</string>
+    <string name="list_next_file_dont_exist">Dosya bulunamadı, sonraki çalınıyor.</string>
+    <string name="list_prev_file_dont_exist">Dosya bulunamadı, önceki çalınıyor.</string>
+    <string name="media_service_content">Arka planda çalıyor</string>
+    <string name="media_service_title">Medya</string>
+    <string name="music_list_bendi">Dahili hafıza</string>
+    <string name="music_list_cancel">İptal</string>
+    <string name="music_list_collect">Favoriler</string>
+    <string name="music_list_folder">Klasör</string>
+    <string name="music_list_musci_all">Tüm müzikler</string>
+    <string name="music_list_musci_scan">Yenile</string>
+    <string name="music_list_scan_finish">Tarama tamamlandı!</string>
+    <string name="music_list_scan_finish_size">Taranan dosya:</string>
+    <string name="music_list_scanning">Taranıyor, lütfen bekleyin…</string>
+    <string name="music_list_sd">SD kart</string>
+    <string name="music_list_usb1">USB 1</string>
+    <string name="music_list_usb2">USB 2</string>
+    <string name="music_play_Model_1">Sırayla çal</string>
+    <string name="music_play_Model_2">Tümünü tekrarla</string>
+    <string name="music_play_Model_3">Tek şarkıyı tekrarla</string>
+    <string name="music_play_music_sel">Ara</string>
+    <string name="music_play_random">Karışık çal</string>
+    <string name="music_play_vol_set">Ses ayarları</string>
+    <string name="no_media_file">Medya dosyası yok!</string>
+    <string name="not_lrc">Şarkı sözü yok</string>
+    <string name="text3">Medya listesi</string>
+    <string name="text_back">Geri</string>
+    <string name="text_select">Ara</string>
+    <string name="video_list_scan">Dosyaları tara</string>
+    <string name="video_list_sel">Ara</string>
+    <string name="video_play_full_screen">Tam ekran</string>
+</resources>

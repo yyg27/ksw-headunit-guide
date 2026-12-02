@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Whitelist for /system/priv-app/KswTheme. The unit enforces it (ro.control_privapp_permissions=enforcing):
+     every privileged permission in the app's manifest must be listed here, or the unit boot-loops. -->
+<permissions>
+    <privapp-permissions package="com.yyg.ksw.theme">
+        <permission name="android.permission.CHANGE_OVERLAY_PACKAGES" />
+        <permission name="android.permission.FORCE_STOP_PACKAGES" />
+    </privapp-permissions>
+</permissions>

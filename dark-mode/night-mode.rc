@@ -1,0 +1,12 @@
+# Android dark mode follows the headlights (see night_mode.sh).
+# Undo: delete this file and /system/bin/night_mode.sh, reboot.
+service nightmode /system/bin/sh /system/bin/night_mode.sh
+    class late_start
+    user root
+    group root
+    disabled
+    # Same label as KSW's own boot scripts.
+    seclabel u:r:adbd:s0
+
+on property:sys.boot_completed=1
+    start nightmode

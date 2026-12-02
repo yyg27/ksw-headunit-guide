@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Records what the steering wheel buttons and the iDrive knob send, for remapping them later.
+# KSW gets them from the car (CAN via the MCU) and may inject them as Android key events or handle them itself,
+# so this records both the raw input devices (getevent) and KSW's own key log lines.
+# Usage: tools/capture-keys.sh <unit-ip> [seconds]   (default 90; press each button once, slowly, in a known order)
+set -u
+D="${1:?give the IP}:5555"; SECS=${2:-90}
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+. "$ROOT/tools/adb-connect.sh"
+OUT="$ROOT/backups/keys_$(date +%Y%m%d_%H%M%S)"; mkdir -p "$OUT"
+connect || exit 1
+sh 'getevent -pl' > "$OUT/devices.txt"
+sh 'logcat -c'
+echo "Recording $SECS s. Press each button now, one at a time, a second apart."
+T=$((SECS + 10)) a shell "timeout $SECS getevent -lt" > "$OUT/getevent.txt"
+sh 'logcat -d -v time' | grep -iE 'key|SystemKeyService|McuLogic|wits_key|KEYCODE' > "$OUT/logcat_keys.txt"
+echo "raw key events:  $(grep -c 'EV_KEY' "$OUT/getevent.txt")"
+grep 'EV_KEY' "$OUT/getevent.txt" | awk '{print $(NF-1), $NF}' | sort | uniq -c | sort -rn | head -20
+echo "KSW key log lines: $(wc -l < "$OUT/logcat_keys.txt")"
+grep -oE 'keyCode=[A-Z_0-9]+|KEYCODE_[A-Z_0-9]+' "$OUT/logcat_keys.txt" | sort | uniq -c | sort -rn | head -20
+echo "Everything: $OUT"

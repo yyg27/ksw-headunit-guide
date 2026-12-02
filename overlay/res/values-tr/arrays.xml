@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lists the launcher reads as arrays. The ID6 settings menu comes from set_id6_function, not from item1..item9.
+     Same item count and order as the launcher's values/arrays.xml. set_factory stays English like the factory strings (items taken from the unit's own launcher: 7, not the community copy's 9). -->
+<resources>
+    <string-array name="set_id6_function">
+        <item>Navigasyon</item><item>Sistem</item><item>Ses Seviyesi</item><item>Ses</item><item>Dil</item>
+        <item>Saat ve Tarih</item><item>Sistem Bilgisi</item><item>Android</item><item>Fabrika</item>
+    </string-array>
+    <string-array name="set_function">
+        <item>Sistem</item><item>Navigasyon</item><item>Ses Seviyesi</item><item>Ses</item><item>Dil</item>
+        <item>Saat ve Tarih</item><item>Sistem Bilgisi</item><item>Android</item><item>Fabrika</item>
+    </string-array>
+    <string-array name="ksw_id7_months">
+        <item>Oca</item><item>Şub</item><item>Mar</item><item>Nis</item><item>May</item><item>Haz</item>
+        <item>Tem</item><item>Ağu</item><item>Eyl</item><item>Eki</item><item>Kas</item><item>Ara</item>
+    </string-array>
+    <string-array name="set_factory">
+        <item>Function</item><item>Vehicle</item><item>Car Display</item><item>CAN Protocol</item><item>UI Configuration</item><item>Profile Import</item><item>Boot Logo</item>
+    </string-array>
+</resources>

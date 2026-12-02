@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Home Theme</string>
+    <string name="title">Home theme</string>
+    <string name="subtitle">Header colour of the selected card on the home screen</string>
+    <string name="original">Red (original)</string>
+    <string name="car_photo">My own car on the Car card</string>
+</resources>

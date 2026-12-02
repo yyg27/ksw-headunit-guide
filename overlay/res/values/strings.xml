@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English fixes for the KSW launcher's default strings: leftover Chinese and the worst wording. -->
+<resources>
+    <string name="audi_set_back_camera_type">Rear camera type</string>
+    <string name="audi_system_brightness_night">Night brightness</string>
+    <string name="brvah_load_end">No more data</string>
+    <string name="brvah_load_failed">Loading failed, tap to retry</string>
+    <string name="brvah_loading">Loading…</string>
+    <string name="als_id7_wranning">You\'re tapping too fast. Please wait a moment.</string>
+    <string name="navigete_slogan">Navigating for you…</string>
+    <string name="id6_filemanager_mess">Manage your files</string>
+    <string name="id6_shouj_hulian">CarPlay</string>
+    <string name="txz_oil_text">Low fuel alert</string>
+    <string name="txz_speed_text">Speed alert</string>
+    <string name="txz_temp_text">Outside temperature alert</string>
+    <string name="reverse_exit_time_agreement">Exit together with the original system</string>
+    <string name="factory_yuyinkey2">Short press: nothing · Long press: navigation</string>
+    <string name="factory_yuyinkey3">Short press: voice command · Long press: navigation</string>
+    <string name="factory_yuyinkey4">Short press: navigation · Long press: nothing</string>
+</resources>
