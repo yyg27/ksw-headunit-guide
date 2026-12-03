@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Read-only full backup of the KSW unit. Changes nothing on the device (apart from adb root).
-# Usage: tools/backup.sh <unit-ip>
+# Usage: tools/backup.sh <unit-ip>            # full
+#        tools/backup.sh <unit-ip> --quick    # no partition images (they rarely change; ~2 min instead of ~10)
 # Exits non-zero if the unit can't be reached as root or a partition image doesn't match the device.
 set -u
 IP=${1:?give the IP: tools/backup.sh <unit-ip>}
+QUICK=0; [ "${2:-}" = --quick ] && QUICK=1
 D="$IP:5555"
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT="$ROOT/backups/$(date +%Y%m%d_%H%M%S)"
@@ -51,9 +53,15 @@ sh pm list packages -f | tr -d '\r' | sed 's/^package://' | grep -iE 'wits|ksw|z
   T=600 a pull "$path" "$OUT/apk/$pkg.apk" >/dev/null 2>&1 || echo "  could not pull: $pkg"
 done
 
-echo "[5] partition images (for recovery), each checked against the device"
 failed=0
+if [ "$QUICK" = 1 ]; then
+  last=$(ls -d "$ROOT"/backups/*/partitions/boot.img 2>/dev/null | tail -1)
+  echo "[5] partition images skipped (--quick); last full set: ${last%/boot.img}"
+  [ -n "$last" ] || echo "    none yet: run one full backup without --quick first" >&2
+fi
+[ "$QUICK" = 1 ] || echo "[5] partition images (for recovery), each checked against the device"
 for b in boot recovery dtbo vbmeta persist splash devinfo; do
+  [ "$QUICK" = 1 ] && break
   dev=/dev/block/bootdevice/by-name/$b
   case "$(sh "[ -e $dev ] && echo y || echo n" | tr -d '\r')" in
     n) continue ;;
@@ -69,7 +77,7 @@ for b in boot recovery dtbo vbmeta persist splash devinfo; do
   fi
   if [ -n "$want" ] && [ "$want" = "$got" ]; then echo "  OK   $b"; else echo "  FAIL $b (image does not match the device)"; failed=1; fi
 done
-(cd "$OUT/partitions" && sha256sum ./*.img > SHA256SUMS 2>/dev/null)
+[ "$QUICK" = 1 ] || (cd "$OUT/partitions" && sha256sum ./*.img > SHA256SUMS 2>/dev/null)
 
 cp "$OUT/config/OEM/factory_config.xml" "$OUT/factory_config.ORIGINAL.xml" 2>/dev/null
 [ -s "$OUT/factory_config.ORIGINAL.xml" ] || { echo "  FAIL factory_config.xml was not pulled"; failed=1; }

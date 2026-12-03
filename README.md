@@ -39,7 +39,7 @@ Wi-Fi, `adb root` available). Each takes the unit's IP; the connect helper finds
 
 | Tool | What it does |
 |---|---|
-| `tools/backup.sh <ip>` | Read-only backup: settings, packages, KSW config, apps' prefs, partition images (each checked) |
+| `tools/backup.sh <ip> [--quick]` | Read-only backup: settings, packages, KSW config, apps' prefs, partition images (each checked; `--quick` skips them) |
 | `tools/debloat.sh <ip>` | Disables unused apps reversibly and logs them; `--undo` turns them back on |
 | `tools/capture-keys.sh <ip>` | Records what the steering wheel buttons and the knob send |
 | `tools/guide-check.sh <ip>` | Runs every page's read-only check command and saves the output |
