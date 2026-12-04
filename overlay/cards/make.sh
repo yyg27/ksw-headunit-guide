@@ -12,7 +12,7 @@
 # meta-data "color": theme-app reads its tiles from them, so the colours live only here.
 # Install: overlay/install.sh <ip> card-orange card-ice ...   Switch: the theme app (theme-app/), or adb:
 #   cmd overlay enable-exclusive --category com.yyg.ksw.card.orange
-set -eu
+set -euo pipefail   # a failed overlay build must stop it, not hide behind "| tail -1"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 APK=${APK:-$ROOT/cache/KswPLauncher.apk}               # the unit's launcher, pulled once
 CARPIC=${CARPIC:-$ROOT/cache/car_card.png}               # the Car card picture, 317x297
