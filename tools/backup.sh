@@ -81,6 +81,9 @@ done
 
 cp "$OUT/config/OEM/factory_config.xml" "$OUT/factory_config.ORIGINAL.xml" 2>/dev/null
 [ -s "$OUT/factory_config.ORIGINAL.xml" ] || { echo "  FAIL factory_config.xml was not pulled"; failed=1; }
+for f in getprop settings_system settings_secure settings_global packages_all; do   # empty = adb dropped mid-backup
+  [ -s "$OUT/info/$f.txt" ] || { echo "  FAIL info/$f.txt is empty"; failed=1; }
+done
 du -sh "$OUT"
 if [ "$failed" != 0 ]; then
   echo "BACKUP INCOMPLETE: $OUT — do not rely on it, run the script again." >&2
