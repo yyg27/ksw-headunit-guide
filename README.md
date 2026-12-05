@@ -18,6 +18,13 @@ a small microcontroller (MCU) on the CAN bus.
 Other KSW units share most of the software, but check each step on yours. Notes say when something was seen only on
 this unit.
 
+## Start here
+
+1. **[Access](docs/access.md)**: turn on adb and check what your firmware allows (root, writing `/system`). Every
+   other page builds on it.
+2. **Back up**: `tools/backup.sh <ip>` before the first change (see "Before you change anything" below).
+3. Pick a page. Most start with read-only commands that show which case your unit is, then the steps for it.
+
 ## Contents
 
 | Topic | |
@@ -26,7 +33,7 @@ this unit.
 | [Dash cam shows "No signal"](docs/dash-cam.md) | Find out what kind of camera you have and which app it needs |
 | [Access: adb, root, writing `/system`](docs/access.md) | What your firmware allows, adb over Wi-Fi, backups, boot scripts, privileged apps |
 | [Bluetooth: one chip, two stacks](docs/bluetooth.md) | KSW's Bluetooth vs Android's, why KSW's name may be gone on purpose |
-| [Wireless CarPlay with ZLink](docs/carplay.md) | Not working on the test unit yet: how it fits together, what blocks it, how to test |
+| [Wireless CarPlay with ZLink](docs/carplay.md) | Not working on the test unit yet: ZLink stops at the Wi-Fi step; how it fits together and how to test |
 | [Fixing the translations](docs/translations.md) | Replace the launcher's strings with an overlay |
 | [Home screen cards](docs/home-cards.md) | Card colours and your own car picture, switched with one command |
 | [Boot animation](docs/boot-animation.md) | Where KSW keeps it and how to replace it safely |
@@ -49,7 +56,9 @@ Wi-Fi, `adb root` available). Each takes the unit's IP; the connect helper finds
 | `bootanim/install.sh <ip> <zip>` | Replaces the boot animation, keeps the original ([boot animation](docs/boot-animation.md)) |
 | `dark-mode/install.sh <ip>` | Dark mode that follows the headlights ([dark mode](docs/dark-mode.md)) |
 
-Build tools: `aapt2`, `zipalign`, `apksigner` (Android build-tools), a JDK, ImageMagick for the card colours.
+Build tools: `aapt2`, `zipalign`, `apksigner` (Android build-tools), a JDK, ImageMagick 7 (`magick`) for the card colours.
+On Arch: `sudo pacman -S android-tools jdk-openjdk imagemagick` and `yay -S android-sdk-build-tools`.
+Elsewhere: build-tools from Android Studio's SDK manager; check that `magick` exists (older ImageMagick only has `convert`).
 The tools are kept in step with the test unit's own scripts; a fix lands there first.
 
 ## Before you change anything
@@ -58,6 +67,11 @@ The tools are kept in step with the test unit's own scripts; a fix lands there f
 - **Keep the engine running** for longer sessions. Ignition on with the engine off drains the battery fast.
 - Never edit the car type, CAN, screen or audio parts of KSW's factory config.
 - Disable apps (`pm disable-user`), don't uninstall them, so every change can be undone.
+
+## Add your unit
+
+Most pages end with a "checked so far" table. Ran a page's check commands on your unit? Open an issue or a pull request
+with the output and a row for the table, even when your result differs: that is the useful part.
 
 ## License
 
