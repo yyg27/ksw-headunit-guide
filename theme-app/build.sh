@@ -4,7 +4,7 @@
 # Install: theme-app/install.sh <unit-ip>   (privileged system app, one reboot)
 set -eu
 cd "$(dirname "$0")"
-JAR=${JAR:-$(ls -d "$HOME"/Android/Sdk/platforms/android-*/android.jar /opt/android-sdk/platforms/android-*/android.jar 2>/dev/null | tail -1)}
+JAR=${JAR:-$(ls -d "$HOME"/Android/Sdk/platforms/android-*/android.jar /opt/android-sdk/platforms/android-*/android.jar /usr/lib/android-sdk/platforms/android-*/android.jar 2>/dev/null | tail -1)}
 KS=${KS:-$HOME/.config/ksw-overlay/overlay.jks}                  # same key as the overlays, kept out of the repo
 command -v javac >/dev/null || { echo "javac missing: sudo pacman -S --needed jdk-openjdk" >&2; exit 1; }
 [ -f "$JAR" ] || { echo "No Android platform jar (android.jar); set JAR=" >&2; exit 1; }
