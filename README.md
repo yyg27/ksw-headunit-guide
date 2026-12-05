@@ -56,9 +56,29 @@ Wi-Fi, `adb root` available). Each takes the unit's IP; the connect helper finds
 | `bootanim/install.sh <ip> <zip>` | Replaces the boot animation, keeps the original ([boot animation](docs/boot-animation.md)) |
 | `dark-mode/install.sh <ip>` | Dark mode that follows the headlights ([dark mode](docs/dark-mode.md)) |
 
-Build tools: `aapt2`, `zipalign`, `apksigner` (Android build-tools), a JDK, ImageMagick 7 (`magick`) for the card colours.
-On Arch: `sudo pacman -S android-tools jdk-openjdk imagemagick` and `yay -S android-sdk-build-tools`.
-Elsewhere: build-tools from Android Studio's SDK manager; check that `magick` exists (older ImageMagick only has `convert`).
+### What the tools need
+
+`adb`, Android build-tools (`aapt2`, `zipalign`, `apksigner`, `d8`), an Android platform jar (`android.jar`, only for
+the theme app), a JDK, and ImageMagick 7 (`magick`, only for the card colours).
+
+**Arch Linux** (the build-tools and platform come from the AUR):
+
+```sh
+sudo pacman -S --needed android-tools jdk-openjdk imagemagick
+yay -S android-sdk-build-tools android-platform
+```
+
+**Debian / Ubuntu** (the Google SDK installers are in Ubuntu's `multiverse` and Debian's `contrib`; they download
+the tools from Google while installing):
+
+```sh
+sudo apt install adb default-jdk google-android-build-tools-34.0.0-installer google-android-platform-34-installer
+export PATH="/usr/lib/android-sdk/build-tools/34.0.0:$PATH"   # put this line in ~/.bashrc too
+```
+
+Ubuntu 24.04 and older Debian only ship ImageMagick 6 (`convert`, no `magick`). For the card colours, take the
+ImageMagick 7 AppImage from imagemagick.org and save it as `magick` somewhere on your `PATH`.
+
 The tools are kept in step with the test unit's own scripts; a fix lands there first.
 
 ## Before you change anything
