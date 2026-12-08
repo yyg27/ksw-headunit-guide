@@ -5,7 +5,8 @@ sh() { a shell "$@"; }
 
 unit_log() {  # <file on the unit> [logcat args]: (re)starts a background logcat there, so it survives adb dropping
   local f=$1; shift
-  sh "pkill -f '[l]ogcat .*-f $f'; rm -f $f*"   # own call and [l]: else pkill matches its own shell and kills it
+  # own call and [l]: else pkill matches its own shell and kills it. The last run moves to /sdcard/prev_logs, unread maybe.
+  sh "pkill -f '[l]ogcat .*-f $f'; mkdir -p /sdcard/prev_logs; for x in $f*; do [ -e \$x ] && mv \$x /sdcard/prev_logs/; done"
   sh "nohup logcat $* -f $f >/dev/null 2>&1 &"
 }
 
