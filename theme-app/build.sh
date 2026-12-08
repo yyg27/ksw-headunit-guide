@@ -19,6 +19,8 @@ missing=$(aapt2 dump permissions out/unsigned.apk | sed -n "s/^uses-permission: 
   while read -r p; do grep -q "\"$p\"" privapp-permissions-ksw-theme.xml || echo "$p"; done)
 [ -z "$missing" ] || { echo "Not in privapp-permissions-ksw-theme.xml (the unit would boot-loop): $missing" >&2; exit 1; }
 javac --release 11 -classpath "$JAR" -d out/classes $(find src out/gen -name '*.java')
+javac --release 11 -classpath out/classes -d out/test test/com/yyg/ksw/theme/OverlayListTest.java   # plain Java, runs here
+java -cp out/classes:out/test com.yyg.ksw.theme.OverlayListTest
 d8 --min-api 29 --lib "$JAR" --output out/dex $(find out/classes -name '*.class')
 jar uf0 out/unsigned.apk -C out/dex classes.dex   # jar ships with the JDK; 0 = stored, like zip would add it
 zipalign -f -p 4 out/unsigned.apk out/aligned.apk

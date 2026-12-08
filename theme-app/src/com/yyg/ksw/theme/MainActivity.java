@@ -17,11 +17,8 @@ import android.widget.TextView;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
-import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Supplier;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * One screen: a tile per installed card colour overlay (plus the original red) and a switch for the car photo.
@@ -37,7 +34,6 @@ public class MainActivity extends Activity {
     static final String CATEGORY = "com.yyg.ksw.card";
     static final String PHOTO = "com.yyg.ksw.carphoto";
     static final String RED = "";                      // the original: no colour overlay on
-    static final Pattern LINE = Pattern.compile("^\\[([x ])\\] (\\S+)");
 
     static final int BG = Color.parseColor("#0b0d10");
     static final int TEXT = Color.parseColor("#e8ecf0");
@@ -49,7 +45,7 @@ public class MainActivity extends Activity {
     protected void onResume() {   // also runs right after onCreate, so this is the only place that draws
         super.onResume();
         new Thread(() -> {   // `cmd overlay list` starts a process: keep it off the UI thread
-            Map<String, Boolean> overlays = parseOverlayList(run("cmd overlay list " + TARGET));
+            Map<String, Boolean> overlays = OverlayList.parse(run("cmd overlay list " + TARGET));
             runOnUiThread(() -> { if (!isFinishing()) render(overlays); });
         }).start();
     }
@@ -168,20 +164,10 @@ public class MainActivity extends Activity {
 
     private String disableAllCards() {
         StringBuilder sb = new StringBuilder();
-        for (Map.Entry<String, Boolean> e : parseOverlayList(run("cmd overlay list " + TARGET)).entrySet())
+        for (Map.Entry<String, Boolean> e : OverlayList.parse(run("cmd overlay list " + TARGET)).entrySet())
             if (e.getKey().startsWith(CARD_PREFIX) && e.getValue())
                 sb.append(sb.length() == 0 ? "" : " ; ").append("cmd overlay disable ").append(e.getKey());
         return sb.length() == 0 ? "true" : sb.toString();
-    }
-
-    /** `cmd overlay list <target>` lines like "[x] com.yyg.ksw.card.orange" -> package : enabled. Pure, testable. */
-    static Map<String, Boolean> parseOverlayList(String out) {
-        Map<String, Boolean> m = new LinkedHashMap<>();
-        for (String line : out.split("\n")) {
-            Matcher x = LINE.matcher(line.trim());
-            if (x.find()) m.put(x.group(2), x.group(1).equals("x"));
-        }
-        return m;
     }
 
     /** The overlay's meta-data "color": aapt stores "#rrggbb" as a colour int; grey if it is missing. */
