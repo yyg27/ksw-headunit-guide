@@ -10,10 +10,10 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT="$ROOT/backups/keys_$(date +%Y%m%d_%H%M%S)"; mkdir -p "$OUT"
 connect || exit 1
 sh 'getevent -pl' > "$OUT/devices.txt"
-sh 'logcat -c'
+START=$(sh "date '+%m-%d %H:%M:%S.000'" | tr -d '\r')   # read from here on, without clearing the unit's log
 echo "Recording $SECS s. Press each button now, one at a time, a second apart."
 T=$((SECS + 10)) a shell "timeout $SECS getevent -lt" > "$OUT/getevent.txt"
-sh 'logcat -d -v time' | grep -iE 'key|SystemKeyService|McuLogic|wits_key|KEYCODE' > "$OUT/logcat_keys.txt"
+sh "logcat -d -v time -T '$START'" | grep -iE 'key|SystemKeyService|McuLogic|wits_key|KEYCODE' > "$OUT/logcat_keys.txt"
 echo "raw key events:  $(grep -c 'EV_KEY' "$OUT/getevent.txt")"
 grep 'EV_KEY' "$OUT/getevent.txt" | awk '{print $(NF-1), $NF}' | sort | uniq -c | sort -rn | head -20
 echo "KSW key log lines: $(wc -l < "$OUT/logcat_keys.txt")"
