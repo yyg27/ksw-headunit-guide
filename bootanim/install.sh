@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs a boot animation on the unit, or puts the original back.
 # Usage: bootanim/install.sh <unit-ip> <bootanimation.zip>     # install
-#        bootanim/install.sh <unit-ip> --restore               # original from backups/bootanimation/
+#        bootanim/install.sh <unit-ip> --restore               # original from the oldest tools/backup.sh run
 #        bootanim/install.sh <unit-ip> --preview               # play what is installed now, no reboot
 # Replaces every boot animation the unit has (KSW keeps one in /mnt/vendor/persist; /system/media is checked too).
 # Writes into the existing file with cat, so owner, mode and SELinux label stay as they were.
@@ -9,7 +9,7 @@ set -eu
 D="${1:?give the IP}:5555"
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 . "$ROOT/tools/adb-connect.sh"
-ORIGINAL="$ROOT/backups/bootanimation/bootanimation_original.zip"
+ORIGINAL=$(ls "$ROOT"/backups/*/config/bootanimation.zip 2>/dev/null | head -1)   # tools/backup.sh's oldest copy
 PATHS="/mnt/vendor/persist/bootanimation.zip /system/media/bootanimation.zip /oem/media/bootanimation.zip /product/media/bootanimation.zip"
 
 preview() {  # bootanim stops by itself only at boot; ask it to exit after one run
@@ -18,7 +18,7 @@ preview() {  # bootanim stops by itself only at boot; ask it to exit after one r
 
 connect
 if [ "${2:?give a zip, --restore or --preview}" = "--preview" ]; then preview; exit 0; fi
-ZIP=$2; [ "$ZIP" = "--restore" ] && ZIP=$ORIGINAL
+ZIP=$2; [ "$ZIP" = "--restore" ] && ZIP=${ORIGINAL:?no original in backups/*/config/: run tools/backup.sh before the first install}
 [ -f "$ZIP" ] || { echo "No such file: $ZIP" >&2; exit 1; }
 
 found=$(sh "for p in $PATHS; do [ -f \$p ] && echo \$p; done" | tr -d '\r')
