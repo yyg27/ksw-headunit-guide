@@ -7,3 +7,4 @@ overlay/card-*/
 theme-app/out/
 debloat_log.txt
 __pycache__/
+tools/mfi-probe/mfi-probe
