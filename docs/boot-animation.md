@@ -38,6 +38,9 @@ unit drops frames.
 
 ## 3. Install and preview
 
+`bootanim/install.sh <ip> <zip>` does this for every copy it finds, checks the free space and the checksum, and keeps
+your backup as the original (`--restore`, `--preview`). By hand:
+
 Write into the existing file instead of replacing it, so its owner, mode and SELinux label stay as they were:
 
 ```sh

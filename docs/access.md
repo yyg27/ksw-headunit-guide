@@ -39,6 +39,9 @@ pairing or scan ([Bluetooth](bluetooth.md)).
 
 ## 3. Back up before writing anything
 
+`tools/backup.sh <ip>` does all of this read-only and checks each partition image against the unit (`--quick` skips
+the images). By hand:
+
 ```sh
 adb shell 'ls -l /dev/block/by-name/'                        # the partition names
 adb shell 'dd if=/dev/block/by-name/system of=/sdcard/system.img'   # repeat per partition you will touch

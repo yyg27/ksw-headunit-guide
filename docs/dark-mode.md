@@ -57,6 +57,8 @@ The `seclabel` is the one KSW's own boot scripts use on the test unit; check you
 
 ## 3. Install
 
+`dark-mode/install.sh <ip>` does this (it tests the parser on your laptop first). By hand:
+
 Needs writable `/system` ([Access](access.md)):
 
 ```sh

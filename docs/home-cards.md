@@ -25,6 +25,10 @@ header height may differ: open a few images and measure before you paint.
 
 ## 2. Repaint and pack
 
+For the ID6 style, `overlay/cards/make.sh` does sections 2-4: 24 ready colours (`--list`), one overlay each, all in one
+category; `photo` with `CARPIC=<317x297 png>` puts your car on the Car card. Install with
+`overlay/install.sh <ip> card-<name> ...`. The steps behind it:
+
 Change only what you mean to: on the test unit the header's red was swapped for the new colour, keeping its shading,
 and the card art below the header kept its own reds. One way, with ImageMagick:
 

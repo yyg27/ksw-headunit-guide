@@ -26,6 +26,10 @@ Look at the screen, find the bad text in the dump, note its resource name. Thing
 
 ## 2. Build it
 
+This guide's `overlay/` is a finished Turkish one (launcher in `overlay/res/`, media player and A/C in `overlay/media/`,
+`overlay/airc/`): `IP=<unit-ip> overlay/build.sh [media|airc]` builds it, `overlay/install.sh <ip>` installs it with
+one reboot, `--remove` takes it off. For another language, put your strings in place of the `values-tr` files. By hand:
+
 An overlay is a code-free APK with your `res/` folder and this manifest:
 
 ```xml
