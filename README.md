@@ -33,6 +33,7 @@ this unit.
 | [Dash cam shows "No signal"](docs/dash-cam.md) | Find out what kind of camera you have and which app it needs |
 | [Access: adb, root, writing `/system`](docs/access.md) | What your firmware allows, adb over Wi-Fi, backups, boot scripts, privileged apps |
 | [Bluetooth: one chip, two stacks](docs/bluetooth.md) | KSW's Bluetooth vs Android's, why KSW's name may be gone on purpose |
+| [Cleanup and speed](docs/cleanup.md) | Disable unused apps reversibly (what was safe on the test unit, what never to touch), faster animations |
 | [Steering wheel buttons and the voice button](docs/steering-keys.md) | What each button sends (`getevent` stays empty), why the voice button opens Maps, catching its short press in your app |
 | [Wireless CarPlay](docs/carplay.md) | ZLink stops at the Wi-Fi step on the test unit; the open-source xcertplay showed CarPlay but stuttered on 2.4 GHz. How it fits together and how to test |
 | [Fixing the translations](docs/translations.md) | Replace the launcher's strings with an overlay |
@@ -48,7 +49,7 @@ Wi-Fi, `adb root` available). Each takes the unit's IP; the connect helper finds
 | Tool | What it does |
 |---|---|
 | `tools/backup.sh <ip> [--quick]` | Read-only backup: settings, packages, KSW config, apps' prefs, partition images (each checked; `--quick` skips them) |
-| `tools/debloat.sh <ip>` | Disables unused apps reversibly and logs them; `--undo` turns them back on |
+| `tools/debloat.sh <ip>` | Disables unused apps reversibly and logs them; `--undo` turns them back on ([cleanup](docs/cleanup.md)) |
 | `tools/capture-keys.sh <ip>` | Records what the steering wheel buttons and the knob send ([steering keys](docs/steering-keys.md)) |
 | `tools/guide-check.sh <ip>` | Runs every page's read-only check command and saves the output |
 | `overlay/build.sh`, `overlay/install.sh <ip>` | Builds and installs the translation overlays ([translations](docs/translations.md)) |

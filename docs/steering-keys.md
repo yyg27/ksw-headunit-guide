@@ -34,7 +34,7 @@ use other codes: record yours.
 | Knob press | `05` | `KEYCODE_ENTER` (66) |
 | Knob push left / right | `03` / `04` | `DPAD_LEFT` (21) / `DPAD_RIGHT` (22) (the F30 knob has no up/down push) |
 | BACK | `0C` | `KEYCODE_BACK` (4) |
-| MENU | `08` | `KEYCODE_HOME` (3); KSW keeps it |
+| MENU | `08` | `KEYCODE_HOME` (3); KSW keeps it. Held down, it switches between the car's own iDrive screen and Android |
 | Skip rocker back / forward, press | `17` / `18`, `19` | `MEDIA_PREVIOUS` (88) / `MEDIA_NEXT` (87), `MEDIA_PLAY_PAUSE` (85) |
 | Voice button, short press | `14` | no key: KSW sends a broadcast (section 2) |
 | Voice button, long press | `0E` (repeats about once a second while held) | no key: KSW opens the navigation app |
@@ -66,8 +66,9 @@ adb shell 'settings get system Voice_key; settings get system NaviApp'
 - **Long press** → KSW opens the app in `NaviApp` (Google Maps on the test unit). That is why "the voice button
   opens Maps": it was held a little too long.
 - **Short press** ("Voice Command") → KSW sends a broadcast meant for its own voice app, TXZ (`com.txznet.txz`):
-  action `com.txznet.adapter.recv`, string extra `action` = `txz.window.open`. If TXZ is missing or doesn't work on your
-  firmware, nothing visible happens. Check: `adb logcat | grep TxzMessage` shows
+  action `com.txznet.adapter.recv`, string extra `action` = `txz.window.open`. If TXZ is missing, disabled (it is on
+  most cleanup lists, see [Cleanup](cleanup.md)) or doesn't work on your firmware, nothing visible happens: on the
+  test unit it had been disabled. Check: `adb logcat | grep TxzMessage` shows
   `keyType: 2400 - action: txz.window.open` on each short press.
 
 Making it the Android assistant doesn't help: the button never reaches Android as a key, so no assistant is called.
