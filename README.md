@@ -3,6 +3,9 @@
 What one owner learned taking apart an aftermarket **KSW** Android head unit: how to get in, where the car's data is,
 what the bundled apps really do, and how to change the look. Written so other KSW owners don't have to find it all again.
 
+Most people come for one of these: a dash cam that shows "No signal", a slow unit full of apps nobody uses, or the
+car's speed, rpm and fuel without an OBD adapter.
+
 KSW units replace or sit in front of the factory screen in many BMW, Mercedes and Audi models, and run a custom
 Android with KSW's own launcher (`com.wits.ksw`) and a "CenterService" (`com.wits.pms`) that talks to the car through
 a small microcontroller (MCU) on the CAN bus.
@@ -27,15 +30,32 @@ this unit.
 
 ## Contents
 
-| Topic | |
+**Getting started**
+
+| | |
+|---|---|
+| [Access: adb, root, writing `/system`](docs/access.md) | What your firmware allows, adb over Wi-Fi, backups, boot scripts, privileged apps |
+| [Cleanup and speed](docs/cleanup.md) | Disable unused apps reversibly (what was safe on the test unit, what never to touch), faster animations |
+
+**Things that don't work**
+
+| | |
+|---|---|
+| [Dash cam shows "No signal"](docs/dash-cam.md) | Find out what kind of camera you have and which app it needs |
+| [Bluetooth: one chip, two stacks](docs/bluetooth.md) | KSW's Bluetooth vs Android's, why KSW's name may be gone on purpose |
+| [Wireless CarPlay](docs/carplay.md) | ZLink stops at the Wi-Fi step on the test unit; the open-source xcertplay showed CarPlay but stuttered on 2.4 GHz. How it fits together and how to test |
+
+**Car data and buttons**
+
+| | |
 |---|---|
 | [Car data without OBD](docs/car-data.md) | Speed, rpm, fuel litres, doors, belt, handbrake, headlights, A/C: KSW already logs them as JSON |
-| [Dash cam shows "No signal"](docs/dash-cam.md) | Find out what kind of camera you have and which app it needs |
-| [Access: adb, root, writing `/system`](docs/access.md) | What your firmware allows, adb over Wi-Fi, backups, boot scripts, privileged apps |
-| [Bluetooth: one chip, two stacks](docs/bluetooth.md) | KSW's Bluetooth vs Android's, why KSW's name may be gone on purpose |
-| [Cleanup and speed](docs/cleanup.md) | Disable unused apps reversibly (what was safe on the test unit, what never to touch), faster animations |
 | [Steering wheel buttons and the voice button](docs/steering-keys.md) | What each button sends (`getevent` stays empty), why the voice button opens Maps, catching its short press in your app |
-| [Wireless CarPlay](docs/carplay.md) | ZLink stops at the Wi-Fi step on the test unit; the open-source xcertplay showed CarPlay but stuttered on 2.4 GHz. How it fits together and how to test |
+
+**Look**
+
+| | |
+|---|---|
 | [Fixing the translations](docs/translations.md) | Replace the launcher's strings with an overlay |
 | [Home screen cards](docs/home-cards.md) | Card colours and your own car picture, switched with one command |
 | [Boot animation](docs/boot-animation.md) | Where KSW keeps it and how to replace it safely |
@@ -44,7 +64,7 @@ this unit.
 ## Tools
 
 Scripts that do what the pages describe, run from this folder on a Linux laptop with `adb` (the unit on the same
-Wi-Fi, `adb root` available). Each takes the unit's IP; the connect helper finds the unit again if its address changes.
+Wi-Fi, `adb root` available). They were only tried on Linux; macOS and Windows (WSL) are untested. Each takes the unit's IP; the connect helper finds the unit again if its address changes.
 
 | Tool | What it does |
 |---|---|
@@ -57,7 +77,7 @@ Wi-Fi, `adb root` available). Each takes the unit's IP; the connect helper finds
 | `tools/guide-check.sh <ip>` | Runs every page's read-only check command and saves the output |
 | `overlay/build.sh`, `overlay/install.sh <ip>` | Builds and installs the translation overlays ([translations](docs/translations.md)) |
 | `overlay/cards/make.sh` | Card colour overlays and your own car photo ([home cards](docs/home-cards.md)) |
-| `theme-app/build.sh`, `theme-app/install.sh <ip>` | "Home Theme": picks the card colour with the knob or touch |
+| `theme-app/build.sh`, `theme-app/install.sh <ip>` | "Home Theme": picks the card colour with the knob or touch ([home cards](docs/home-cards.md)) |
 | `bootanim/install.sh <ip> <zip>` | Replaces the boot animation, keeps the original ([boot animation](docs/boot-animation.md)) |
 | `dark-mode/install.sh <ip>` | Dark mode that follows the headlights ([dark mode](docs/dark-mode.md)) |
 
@@ -71,6 +91,7 @@ the theme app), a JDK, ImageMagick 7 (`magick`, only for the card colours), and 
 ```sh
 sudo pacman -S --needed android-tools jdk-openjdk imagemagick
 yay -S android-sdk-build-tools android-platform
+yay -S android-ndk          # only for tools/mfi-probe; then: export NDK=/opt/android-ndk
 ```
 
 **Debian / Ubuntu** (the Google SDK installers are in Ubuntu's `multiverse` and Debian's `contrib`; they download
@@ -81,10 +102,11 @@ sudo apt install adb default-jdk google-android-build-tools-34.0.0-installer goo
 export PATH="/usr/lib/android-sdk/build-tools/34.0.0:$PATH"   # put this line in ~/.bashrc too
 ```
 
+The NDK (only for `tools/mfi-probe`): download it from developer.android.com/ndk, unpack it and
+`export NDK=<that folder>`.
+
 Ubuntu 24.04 and older Debian only ship ImageMagick 6 (`convert`, no `magick`). For the card colours, take the
 ImageMagick 7 AppImage from imagemagick.org and save it as `magick` somewhere on your `PATH`.
-
-The tools are kept in step with the test unit's own copies of them.
 
 ## Before you change anything
 
