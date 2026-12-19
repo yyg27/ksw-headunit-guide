@@ -38,6 +38,9 @@ run boot-animation 'df /mnt/vendor/persist; wm size'
 run carplay 'pm list packages -f | grep -i zlink'
 run carplay 'dumpsys package com.zjinnova.zlink | grep -E "versionName|privateFlags|TETHER|OVERRIDE_WIFI"'
 run carplay 'ls /system/bin | grep -i link; ps -A | grep -iE "gocsdk|zlink"; ls -d /dev/i2c-*'
+run carplay 'getprop persist.zj.mfi.channel; ls -l /dev/i2c-*'
+run steering-keys 'settings get system Voice_key; settings get system NaviApp'
+run steering-keys 'logcat -d -v time | grep -E "cmdType:A1|TxzMessage" | tail -20'
 } > "$OUT"
 
 # Laptop-side commands from translations.md / home-cards.md, on the launcher the unit runs now

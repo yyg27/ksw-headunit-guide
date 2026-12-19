@@ -58,7 +58,8 @@ adb shell am force-stop com.wits.ksw         # the launcher redraws with the new
 
 All off = the original. An app can do the same switch if it is a privileged app with `CHANGE_OVERLAY_PACKAGES`
 ([Access](access.md), privileged apps). It should work with the iDrive knob, not only touch: every tile focusable, a
-clear focus frame.
+clear focus frame. This guide's `theme-app/` ("Home Theme") is such an app: it lists the colour overlays installed
+in the category and switches with the knob or touch (`theme-app/build.sh`, `theme-app/install.sh <ip>`).
 
 ## 4. Your own car on the Car card
 

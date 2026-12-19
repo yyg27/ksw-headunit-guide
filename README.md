@@ -80,7 +80,7 @@ export PATH="/usr/lib/android-sdk/build-tools/34.0.0:$PATH"   # put this line in
 Ubuntu 24.04 and older Debian only ship ImageMagick 6 (`convert`, no `magick`). For the card colours, take the
 ImageMagick 7 AppImage from imagemagick.org and save it as `magick` somewhere on your `PATH`.
 
-The tools are kept in step with the test unit's own scripts; a fix lands there first.
+The tools are kept in step with the test unit's own copies of them.
 
 ## Before you change anything
 
