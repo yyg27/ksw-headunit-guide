@@ -1,7 +1,8 @@
-# Wireless CarPlay with ZLink: status and findings
+# Wireless CarPlay: ZLink, and the open-source xcertplay
 
-**Not working on the test unit yet.** This page is what was found so far: how the pieces fit, where to look on your
-unit, and where the test unit stopped. Wired CarPlay couldn't be tested (the test iPhone's port is broken).
+**ZLink: not working on the test unit** (it stops at the Wi-Fi step, below). **xcertplay** (open source) got CarPlay on
+the test unit's screen, but it stuttered: see [Another route: xcertplay](#another-route-xcertplay). Wired CarPlay couldn't
+be tested (the test iPhone's port is broken).
 
 ## How it is meant to work
 
@@ -70,6 +71,46 @@ were read and the CarPlay one matched. So: pair, then turn the iPhone's Bluetoot
 
 The daemon and ZLink 5.3.8's own library carry the same build commit, so a protocol mismatch between them is
 unlikely. ZLink's Java code is packed (NetEase), so it can't be read with jadx as is.
+
+## Another route: xcertplay
+
+[xcertplay](https://github.com/shilapi/xcertplay) (GPL-3.0) is an open-source CarPlay receiver app. It replaces both
+ZLink and its daemon: the unit connects **out** to the iPhone over Bluetooth (iAP2), authenticates with the unit's Apple
+chip, sends the Wi-Fi details itself (`0x5703`, the step ZLink never reached) and runs CarPlay over that Wi-Fi.
+Forks exist that carry an Apple identity copied from other products' firmware: don't use or share those.
+
+What it needs on a KSW unit, as found on the test unit:
+
+| Need | How |
+|---|---|
+| Android's Bluetooth, not KSW's | stop `gocsdk` ([Bluetooth](bluetooth.md)) |
+| ZLink out of the way | ZLink's daemon tries its own Bluetooth connection to the iPhone (`IPhone or auto connect rfcomm fail` in the log) and collides with xcertplay's. Until the next boot: `adb shell 'am force-stop com.zjinnova.zlink; pkill -x z-link'` |
+| The Apple chip readable by the app | it sits on an I2C bus (`/dev/i2c-5` on the test unit; ZLink's `persist.zj.mfi.channel` property names its bus). The node is `media:media 660`, so a normal app can't open it (`errno=13`): `adb shell chmod 666 /dev/i2c-5` as root. A reboot resets it, so for daily use this needs a boot script ([Access](access.md)) |
+| The chip's timing | the test unit's chip only answered with a **50 ms wait** between selecting a register and reading it, as ZLink does. Stock xcertplay reads at once and gets `errno 107` (no answer), even right after one good read. With the wait added (a small change to its I2C transport) the chip answered every time |
+
+In xcertplay's settings: MFi / certificate target = I2C with that device, then **Wi-Fi session**:
+
+| Wi-Fi session | On the test unit |
+|---|---|
+| Wi-Fi P2P (5 GHz) | "access point" error |
+| LocalOnlyHotspot | worked, but Android opened it on **2.4 GHz** (channel 1). Video arrived at 1-20 frames a second, decoded as fast as it came: the network was the limit, not the decoder. On units where Wi-Fi and Bluetooth share one chip (the test unit's Qualcomm "pronto"), 2.4 GHz Wi-Fi shares its band with Bluetooth |
+| Manual hotspot | uses a hotspot you start yourself, e.g. the unit's own 5 GHz one (Settings → Hotspot). Not tried yet |
+
+Turning a hotspot on takes the unit off your phone's hotspot, so log on the unit (section 2) and read it afterwards:
+
+```sh
+grep -cE 'coprocessor ready|0x5703|0x4301|rendered first frame' carplay.log
+grep 'video stats' carplay.log | tail     # inputFps = frames arriving, decodedFps = frames shown
+```
+
+| Seen in the log | Meaning |
+|---|---|
+| `mfi Linux I2C coprocessor ready` | the Apple chip answered |
+| `errno 107` after it | the chip stopped answering: timing (above) |
+| `0x5703` | the Wi-Fi details went to the iPhone |
+| `0x4301` | CarPlay session started |
+| `video decoder rendered first frame` | CarPlay picture on screen |
+| `inputFps` low in `video stats` | frames don't arrive: Wi-Fi band / link |
 
 Got wireless CarPlay working on a KSW unit? The steps, ZLink version and log lines would help everyone: add them in an
 issue.

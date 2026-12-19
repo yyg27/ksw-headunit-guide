@@ -34,7 +34,7 @@ this unit.
 | [Access: adb, root, writing `/system`](docs/access.md) | What your firmware allows, adb over Wi-Fi, backups, boot scripts, privileged apps |
 | [Bluetooth: one chip, two stacks](docs/bluetooth.md) | KSW's Bluetooth vs Android's, why KSW's name may be gone on purpose |
 | [Steering wheel buttons and the voice button](docs/steering-keys.md) | What each button sends (`getevent` stays empty), why the voice button opens Maps, catching its short press in your app |
-| [Wireless CarPlay with ZLink](docs/carplay.md) | Not working on the test unit yet: ZLink stops at the Wi-Fi step; how it fits together and how to test |
+| [Wireless CarPlay](docs/carplay.md) | ZLink stops at the Wi-Fi step on the test unit; the open-source xcertplay showed CarPlay but stuttered on 2.4 GHz. How it fits together and how to test |
 | [Fixing the translations](docs/translations.md) | Replace the launcher's strings with an overlay |
 | [Home screen cards](docs/home-cards.md) | Card colours and your own car picture, switched with one command |
 | [Boot animation](docs/boot-animation.md) | Where KSW keeps it and how to replace it safely |
