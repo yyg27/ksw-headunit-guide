@@ -12,6 +12,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.widget.GridLayout;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 
@@ -39,7 +40,7 @@ public class MainActivity extends Activity {
     static final int TEXT = Color.parseColor("#e8ecf0");
     static final int DIM = Color.parseColor("#8a939c");
     static final int FOCUS = Color.parseColor("#f2d64b");
-    static final int COLUMNS = 7;                       // 13 tiles in two rows, no scrolling on the 1280x480 screen
+    static final int COLUMNS = 7;                       // 7 fit across the 1280x480 screen; more rows scroll
 
     @Override
     protected void onResume() {   // also runs right after onCreate, so this is the only place that draws
@@ -108,7 +109,9 @@ public class MainActivity extends Activity {
                     apply(() -> "cmd overlay " + (on ? "enable " : "disable ") + PHOTO));
             root.addView(photo);
         }
-        setContentView(root);
+        ScrollView scroll = new ScrollView(this);   // follows the knob's focus to tiles below the screen
+        scroll.addView(root);
+        setContentView(scroll);
         focusFirst.requestFocus();                      // the knob starts on the colour that is on now
     }
 
