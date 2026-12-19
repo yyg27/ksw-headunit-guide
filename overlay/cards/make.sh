@@ -71,7 +71,8 @@ car_photo() {
   [ -f "$CARPIC" ] || { echo "\"photo\" needs CARPIC=<your 317x297 png>" >&2; exit 1; }
   for st in n f d; do magick "$I/id6_car_$st.png" "$CARPIC" -geometry +8+78 -compose over -composite "$I/id6_car_$st.png"; done
 }
-case " $* " in *" photo "*) car_photo ;; *) [ ! -d "$ROOT/overlay/card-photo" ] || car_photo ;; esac
+# Without "photo": reuse the car images built last time, so the CARPIC given then isn't needed again.
+case " $* " in *" photo "*) car_photo ;; *) [ ! -d "$ROOT/overlay/card-photo" ] || cp "$ROOT"/overlay/card-photo/res/drawable-mdpi/id6_car_[nfd].png "$I/" ;; esac
 
 for c in "$@"; do
   [ "$c" = red ] && { echo "red is the original: no overlay needed"; continue; }
