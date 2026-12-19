@@ -14,7 +14,9 @@ apk_of() { [ "$1" = launcher ] && echo "$ROOT/overlay/out/KswTrOverlay.apk" || e
 pkg_of() { aapt2 dump badging "$1" | sed -n "s/^package: name='\([^']*\)'.*/\1/p"; }
 pkgs=()
 for n in "${names[@]}"; do
-  apk=$(apk_of "$n"); [ -f "$apk" ] || { echo "Build it first: overlay/build.sh $([ "$n" = launcher ] || echo "$n")" >&2; exit 1; }
+  apk=$(apk_of "$n")
+  [ $remove = 1 ] && [ ! -f "$apk" ] && { pkgs+=(""); continue; }   # removing needs no APK: the folder goes, the reboot unloads it
+  [ -f "$apk" ] || { echo "Build it first: overlay/build.sh $([ "$n" = launcher ] || echo "$n")" >&2; exit 1; }
   pkgs+=("$(pkg_of "$apk")")
 done
 
@@ -23,7 +25,7 @@ T=90 a remount >/dev/null
 for i in "${!names[@]}"; do
   apk=$(apk_of "${names[$i]}"); dir=/system/app/$(basename "$apk" .apk)
   if [ $remove = 1 ]; then
-    sh "cmd overlay disable ${pkgs[$i]} >/dev/null 2>&1; rm -rf $dir"; echo "removed ${names[$i]}"
+    sh "${pkgs[$i]:+cmd overlay disable ${pkgs[$i]} >/dev/null 2>&1;} rm -rf $dir"; echo "removed ${names[$i]}"
   else
     sh "mkdir -p $dir"; a push "$apk" "$dir/$(basename "$apk")" >/dev/null
     sh "chmod 755 $dir; chmod 644 $dir/*.apk; restorecon -R $dir"; echo "installed ${names[$i]} (${pkgs[$i]})"
