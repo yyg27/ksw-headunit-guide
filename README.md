@@ -33,6 +33,7 @@ this unit.
 | [Dash cam shows "No signal"](docs/dash-cam.md) | Find out what kind of camera you have and which app it needs |
 | [Access: adb, root, writing `/system`](docs/access.md) | What your firmware allows, adb over Wi-Fi, backups, boot scripts, privileged apps |
 | [Bluetooth: one chip, two stacks](docs/bluetooth.md) | KSW's Bluetooth vs Android's, why KSW's name may be gone on purpose |
+| [Steering wheel buttons and the voice button](docs/steering-keys.md) | What each button sends (`getevent` stays empty), why the voice button opens Maps, catching its short press in your app |
 | [Wireless CarPlay with ZLink](docs/carplay.md) | Not working on the test unit yet: ZLink stops at the Wi-Fi step; how it fits together and how to test |
 | [Fixing the translations](docs/translations.md) | Replace the launcher's strings with an overlay |
 | [Home screen cards](docs/home-cards.md) | Card colours and your own car picture, switched with one command |
@@ -48,7 +49,7 @@ Wi-Fi, `adb root` available). Each takes the unit's IP; the connect helper finds
 |---|---|
 | `tools/backup.sh <ip> [--quick]` | Read-only backup: settings, packages, KSW config, apps' prefs, partition images (each checked; `--quick` skips them) |
 | `tools/debloat.sh <ip>` | Disables unused apps reversibly and logs them; `--undo` turns them back on |
-| `tools/capture-keys.sh <ip>` | Records what the steering wheel buttons and the knob send |
+| `tools/capture-keys.sh <ip>` | Records what the steering wheel buttons and the knob send ([steering keys](docs/steering-keys.md)) |
 | `tools/guide-check.sh <ip>` | Runs every page's read-only check command and saves the output |
 | `overlay/build.sh`, `overlay/install.sh <ip>` | Builds and installs the translation overlays ([translations](docs/translations.md)) |
 | `overlay/cards/make.sh` | Card colour overlays and your own car photo ([home cards](docs/home-cards.md)) |
