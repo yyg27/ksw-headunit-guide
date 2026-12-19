@@ -3,13 +3,6 @@
 a() { timeout "${T:-60}" adb -s "$D" "$@"; }
 sh() { a shell "$@"; }
 
-unit_log() {  # <file on the unit> [logcat args]: (re)starts a background logcat there, so it survives adb dropping
-  local f=$1; shift
-  # own call and [l]: else pkill matches its own shell and kills it. The last run moves to /sdcard/prev_logs, unread maybe.
-  sh "pkill -f '[l]ogcat .*-f $f'; mkdir -p /sdcard/prev_logs; for x in $f*; do [ -e \$x ] && mv \$x /sdcard/prev_logs/; done"
-  sh "nohup logcat $* -f $f >/dev/null 2>&1 &"
-}
-
 scan_unit() {  # prints the first other host on the laptop's own /24 with adb's port open (all probed at once)
   local me net hit i
   me=$(ip -4 -o route get 1.1.1.1 2>/dev/null | grep -oE 'src [0-9.]+' | cut -d' ' -f2)
