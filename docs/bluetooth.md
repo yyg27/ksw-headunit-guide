@@ -48,6 +48,8 @@ adb shell setprop vendor.disable.gocsdk 1
 adb shell svc bluetooth enable
 ```
 
+`tools/android-bt.sh <ip>` does these and tells you whether `gocsdk` really stopped.
+
 Back to KSW: `svc bluetooth disable; setprop vendor.disable.gocsdk 0; start gocsdk`. On the test unit `gocsdk` came
 back but kept its radio off until KSW's Bluetooth switch was turned on on the screen; setting its flags over adb did
 nothing. A reboot also restores everything.

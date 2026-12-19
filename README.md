@@ -50,6 +50,9 @@ Wi-Fi, `adb root` available). Each takes the unit's IP; the connect helper finds
 |---|---|
 | `tools/backup.sh <ip> [--quick]` | Read-only backup: settings, packages, KSW config, apps' prefs, partition images (each checked; `--quick` skips them) |
 | `tools/debloat.sh <ip>` | Disables unused apps reversibly and logs them; `--undo` turns them back on ([cleanup](docs/cleanup.md)) |
+| `tools/android-bt.sh <ip>` | Gives the Bluetooth radio to Android's stack until the next reboot ([Bluetooth](docs/bluetooth.md)) |
+| `tools/mfi-probe/run.sh <ip>` | Reads the Apple (MFi) chip CarPlay needs, with the timing it wants ([CarPlay](docs/carplay.md)) |
+| `tools/xcertplay-try.sh <ip> <apk>` | One wireless CarPlay try with xcertplay, logged on the unit and counted ([CarPlay](docs/carplay.md)) |
 | `tools/capture-keys.sh <ip>` | Records what the steering wheel buttons and the knob send ([steering keys](docs/steering-keys.md)) |
 | `tools/guide-check.sh <ip>` | Runs every page's read-only check command and saves the output |
 | `overlay/build.sh`, `overlay/install.sh <ip>` | Builds and installs the translation overlays ([translations](docs/translations.md)) |
@@ -61,7 +64,7 @@ Wi-Fi, `adb root` available). Each takes the unit's IP; the connect helper finds
 ### What the tools need
 
 `adb`, Android build-tools (`aapt2`, `zipalign`, `apksigner`, `d8`), an Android platform jar (`android.jar`, only for
-the theme app), a JDK, and ImageMagick 7 (`magick`, only for the card colours).
+the theme app), a JDK, ImageMagick 7 (`magick`, only for the card colours), and the Android NDK (only for `tools/mfi-probe`).
 
 **Arch Linux** (the build-tools and platform come from the AUR):
 

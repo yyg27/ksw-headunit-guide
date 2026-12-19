@@ -88,6 +88,13 @@ What it needs on a KSW unit, as found on the test unit:
 | The Apple chip readable by the app | it sits on an I2C bus (`/dev/i2c-5` on the test unit; ZLink's `persist.zj.mfi.channel` property names its bus). The node is `media:media 660`, so a normal app can't open it (`errno=13`): `adb shell chmod 666 /dev/i2c-5` as root. A reboot resets it, so for daily use this needs a boot script ([Access](access.md)) |
 | The chip's timing | the test unit's chip only answered with a **50 ms wait** between selecting a register and reading it, as ZLink does. Stock xcertplay reads at once and gets `errno 107` (no answer), even right after one good read. With the wait added (a small change to its I2C transport) the chip answered every time |
 
+Check the chip before anything else: `tools/mfi-probe/run.sh <ip>` reads its ID registers with the 50 ms wait
+(needs the Android NDK to build). `MFi chip FOUND` means the bus and timing are right; on the test unit it printed
+device version `05` and certificate length `03 8c`.
+
+`tools/xcertplay-try.sh <ip> <xcertplay.apk>` runs a whole try: Bluetooth to Android, ZLink stopped, log on the unit,
+install, chip access, then it asks for the taps and counts the log lines below.
+
 In xcertplay's settings: MFi / certificate target = I2C with that device, then **Wi-Fi session**:
 
 | Wi-Fi session | On the test unit |
