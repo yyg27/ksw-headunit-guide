@@ -26,6 +26,12 @@ found=$(sh "for p in $PATHS; do [ -f \$p ] && echo \$p; done" | tr -d '\r')
 echo "Boot animations on the unit:"; sh "ls -laZ $found"
 case "$found" in *"/system/"*|*"/product/"*) T=90 a remount >/dev/null ;; esac
 
+size=$(stat -c %s "$ZIP")
+for p in $found; do   # persist is small and holds KSW's own config: never fill it (keep 1 MB free)
+  room=$(sh "echo \$(( \$(df -k ${p%/*} | tail -1 | awk '{print \$(NF-2)}') * 1024 + \$(stat -c %s $p) ))" | tr -d '\r')
+  [ "$size" -lt $((room - 1048576)) ] || { echo "No room for $ZIP ($size bytes) in $p ($room bytes with the old file)" >&2; exit 1; }
+done
+
 T=300 a push "$ZIP" /data/local/tmp/bootanimation.zip >/dev/null
 want=$(sha256sum "$ZIP" | cut -d' ' -f1)
 for p in $found; do
