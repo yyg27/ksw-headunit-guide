@@ -6,7 +6,7 @@ set -eu
 D="${1:?give the IP}:5555"
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 . "$ROOT/tools/adb-connect.sh"
-sh "$ROOT/dark-mode/night_mode.sh" --test   # the parser, on this laptop, before anything goes to the unit
+command sh "$ROOT/dark-mode/night_mode.sh" --test   # command: skip adb-connect.sh's sh(); the parser, on this laptop, before anything goes to the unit
 connect
 T=90 a remount >/dev/null
 a push "$ROOT/dark-mode/night-mode.rc" /system/etc/init/night-mode.rc >/dev/null
